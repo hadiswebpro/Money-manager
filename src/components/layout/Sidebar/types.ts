@@ -1,0 +1,1 @@
+export const pageIds=["dashboard","transactions","wallets","categories","budgets","goals","recurring","reports","calendar","settings"] as const;export type PageId=typeof pageIds[number];export interface NavigationItem{ id:PageId;label:string;icon:string;}

@@ -1,1 +1,1 @@
-import type{HTMLAttributes}from"react";export function Badge({className="",...props}:HTMLAttributes<HTMLSpanElement>){return <span className={`badge ${className}`} {...props}/>;}
+import type{HTMLAttributes}from"react";import styles from"./Badge.module.css";export type BadgeTone="neutral"|"success"|"warning"|"danger"|"info";export function Badge({tone="neutral",className="",...props}:HTMLAttributes<HTMLSpanElement>&{tone?:BadgeTone}){return <span className={[styles.badge,styles[tone],className].filter(Boolean).join(" ")} {...props}/>;}

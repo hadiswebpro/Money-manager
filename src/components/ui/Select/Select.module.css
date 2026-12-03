@@ -1,0 +1,1 @@
+.field{display:grid;gap:7px;min-width:0}.field label{font-size:11px;font-weight:650;color:var(--muted)}.select{width:100%;min-width:0;padding:10px 12px;border:1px solid var(--border);border-radius:9px;background:var(--bg);color:var(--text);font:inherit;font-size:12px;outline:none}.select:focus{border-color:var(--blue);box-shadow:0 0 0 3px rgba(54,94,161,.13)}
