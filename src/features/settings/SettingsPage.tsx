@@ -1,1 +1,116 @@
-import{Card}from"../../components/ui/Card/Card";import{Button}from"../../components/ui/Button/Button";import{useTheme}from"../../contexts/ThemeContext/ThemeProvider";import{useAppData}from"../../hooks/data/useAppData";import styles from "./SettingsPage.module.css";export function SettingsPage(){const{theme,toggleTheme}=useTheme();const{state,dispatch}=useAppData();function backup(){const url=URL.createObjectURL(new Blob([JSON.stringify(state,null,2)],{type:"application/json"}));const a=document.createElement("a");a.href=url;a.download="moneta-backup.json";a.click();URL.revokeObjectURL(url);}function restore(file?:File){if(!file)return;const reader=new FileReader();reader.onload=()=>{try{const value=JSON.parse(String(reader.result)) as Record<string,unknown>;const keys=["transactions","wallets","categories","transfers","budgets","goals","goalContributions","recurringTransactions"];if(keys.some(k=>!Array.isArray(value[k])))throw new Error("Invalid backup");if(!window.confirm("Restore this backup? Current local data will be replaced."))return;dispatch({type:"app/restore",payload:value as unknown as typeof state});}catch{window.alert("This backup file is invalid.");}};reader.readAsText(file);}return <div className={styles.page}><header className={styles.heading}><div><p className={styles.eyebrow}>MAKE IT YOURS</p><h1>Settings</h1><p className={styles.muted}>Appearance and data protection.</p></div></header><Card className={styles.panel}><div className={styles.row}><div><h2>Appearance</h2><p className={styles.muted}>Current theme: {theme}</p></div><Button variant="secondary" onClick={toggleTheme}>Switch to {theme==="dark"?"light":"dark"} mode</Button></div></Card><Card className={styles.panel}><h2>Backup & restore</h2><p className={styles.muted}>Your data is stored in this browser. Download a backup before clearing site data.</p><div className={styles.actions}><Button onClick={backup}>Download backup</Button><label className={styles.fileLabel}>Restore backup<input className={styles.fileInput} type="file" accept=".json,application/json" onChange={e=>{restore(e.target.files?.[0]);e.currentTarget.value="";}}/></label></div></Card></div>;}
+import { useContext } from "react";
+import type { ChangeEvent } from "react";
+import { Card } from "../../components/ui/Card/Card";
+import { Button } from "../../components/ui/Button/Button";
+import { ThemeContext } from "../../contexts/ThemeContext/ThemeContext";
+import type { AppDataState } from "../../contexts/DataContext/types";
+import { useAppData } from "../../hooks/data/useAppData";
+import styles from "./SettingsPage.module.css";
+
+export function SettingsPage() {
+  const themeContext = useContext(ThemeContext);
+  const { state, dispatch } = useAppData();
+
+  if (!themeContext) {
+    throw new Error("SettingsPage must be used inside ThemeProvider");
+  }
+
+  const { theme, toggleTheme } = themeContext;
+
+  function backup() {
+    const blob = new Blob([JSON.stringify(state, null, 2)], {
+      type: "application/json",
+    });
+    const url = URL.createObjectURL(blob);
+    const anchor = document.createElement("a");
+    anchor.href = url;
+    anchor.download = "moneta-backup.json";
+    anchor.click();
+    URL.revokeObjectURL(url);
+  }
+
+  function restore(event: ChangeEvent<HTMLInputElement>) {
+    const file = event.target.files?.[0];
+    if (!file) return;
+
+    const reader = new FileReader();
+    reader.onload = () => {
+      try {
+        const parsed: unknown = JSON.parse(String(reader.result));
+        if (!parsed || typeof parsed !== "object") {
+          throw new Error("Invalid backup");
+        }
+
+        const candidate = parsed as Partial<AppDataState>;
+        const keys: (keyof AppDataState)[] = [
+          "transactions",
+          "wallets",
+          "categories",
+          "transfers",
+          "budgets",
+          "goals",
+          "goalContributions",
+          "recurringTransactions",
+        ];
+
+        if (keys.some((key) => !Array.isArray(candidate[key]))) {
+          throw new Error("Invalid backup");
+        }
+
+        if (!window.confirm("Restore this backup? Current local data will be replaced.")) {
+          return;
+        }
+
+        dispatch({ type: "app/restore", payload: candidate as AppDataState });
+      } catch {
+        window.alert("This backup file is invalid.");
+      } finally {
+        event.target.value = "";
+      }
+    };
+    reader.readAsText(file);
+  }
+
+  return (
+    <div className={styles.page}>
+      <header className={styles.heading}>
+        <div>
+          <p className={styles.eyebrow}>MAKE IT YOURS</p>
+          <h1>Settings</h1>
+          <p className={styles.muted}>Appearance and data protection.</p>
+        </div>
+      </header>
+
+      <Card className={styles.panel}>
+        <div className={styles.row}>
+          <div>
+            <h2>Appearance</h2>
+            <p className={styles.muted}>Current theme: {theme}</p>
+          </div>
+          <Button variant="secondary" onClick={toggleTheme}>
+            Switch to {theme === "dark" ? "light" : "dark"} mode
+          </Button>
+        </div>
+      </Card>
+
+      <Card className={styles.panel}>
+        <h2>Backup &amp; restore</h2>
+        <p className={styles.muted}>
+          Your data is stored in this browser. Download a backup before clearing site data.
+        </p>
+        <div className={styles.actions}>
+          <Button onClick={backup}>Download backup</Button>
+          <label className={styles.fileLabel}>
+            Restore backup
+            <input
+              className={styles.fileInput}
+              type="file"
+              accept=".json,application/json"
+              onChange={restore}
+            />
+          </label>
+        </div>
+      </Card>
+    </div>
+  );
+}
