@@ -1,2 +1,53 @@
-import{Card}from"../../components/ui/Card/Card";import{IncomeExpenseChart}from"../../components/charts/IncomeExpenseChart/IncomeExpenseChart";import{ExpenseCategoryChart}from"../../components/charts/ExpenseCategoryChart/ExpenseCategoryChart";import{GoalsOverview}from"../../components/dashboard/GoalsOverview/GoalsOverview";import{useTransactions}from"../../hooks/data/useTransactions";import{useWallets}from"../../hooks/data/useWallets";import{useCategories}from"../../hooks/data/useCategories";import{useGoals}from"../../hooks/data/useGoals";import{useGoalContributions}from"../../hooks/data/useGoalContributions";import{formatCurrency}from"../../utils/currency/formatCurrency";
-export function DashboardPage(){const{transactions}=useTransactions();const{wallets}=useWallets();const{categories}=useCategories();const{goals}=useGoals();const{totalsByGoal}=useGoalContributions();const income=transactions.filter(t=>t.type==="income").reduce((s,t)=>s+t.amount,0);const expenses=transactions.filter(t=>t.type==="expense").reduce((s,t)=>s+t.amount,0);const balance=wallets.reduce((s,w)=>s+w.balance,0);const recent=[...transactions].sort((a,b)=>b.date.localeCompare(a.date)).slice(0,6);return <div className="page-stack"><div className="page-heading"><div><p className="eyebrow">YOUR MONEY, IN FOCUS</p><h1>Dashboard</h1><p className="muted">A clear view of where you stand.</p></div><span className="date-chip">{new Date().toLocaleDateString("en-US",{month:"long",day:"numeric",year:"numeric"})}</span></div><div className="stats-grid"><Card className="stat-card stat-card--featured"><p>Total balance</p><strong>{formatCurrency(balance)}</strong><span>Across {wallets.length} wallets</span></Card><Card className="stat-card"><p>Total income</p><strong className="positive">{formatCurrency(income)}</strong><span>All recorded income</span></Card><Card className="stat-card"><p>Total expenses</p><strong className="negative">{formatCurrency(expenses)}</strong><span>All recorded expenses</span></Card><Card className="stat-card"><p>Net savings</p><strong>{formatCurrency(income-expenses)}</strong><span>Income minus expenses</span></Card></div><div className="charts-grid"><IncomeExpenseChart income={income} expenses={expenses}/><ExpenseCategoryChart transactions={transactions} categories={categories}/></div><div className="content-grid"><Card><div className="section-heading"><div><h2>Recent activity</h2><p className="muted">Your latest transactions</p></div><span className="count-pill">{transactions.length} total</span></div>{recent.length===0?<div className="empty-state"><span className="empty-icon">✦</span><strong>Your story starts here</strong><p>Add a wallet, then record your first transaction.</p></div>:<div className="transaction-list">{recent.map(t=>{const c=categories.find(x=>x.id===t.categoryId);return <div className="transaction-row" key={t.id}><div className="transaction-icon">{c?.icon??"◈"}</div><div className="transaction-info"><strong>{t.title}</strong><span>{c?.name??"Uncategorized"} · {t.date}</span></div><strong className={t.type==="income"?"positive":"negative"}>{t.type==="income"?"+":"−"}{formatCurrency(t.amount)}</strong></div>;})}</div>}</Card><div className="dashboard-side-stack"><Card><div className="section-heading"><div><h2>Your wallets</h2><p className="muted">Balances by account</p></div></div>{wallets.length===0?<div className="empty-state compact"><strong>No wallets yet</strong><p>Create your first wallet from Wallets.</p></div>:wallets.map(w=><div className="wallet-line" key={w.id}><span className="wallet-dot" style={{background:w.color||"#831a2e"}}/><div><strong>{w.name}</strong><span>{w.type}</span></div><b>{formatCurrency(w.balance)}</b></div>)}</Card><GoalsOverview goals={goals} totalsByGoal={totalsByGoal}/></div></div></div>;}
+import { Card } from "../../components/ui/Card/Card";
+import { IncomeExpenseChart } from "../../components/charts/IncomeExpenseChart/IncomeExpenseChart";
+import { ExpenseCategoryChart } from "../../components/charts/ExpenseCategoryChart/ExpenseCategoryChart";
+import { useTransactions } from "../../hooks/data/useTransactions";
+import { useWallets } from "../../hooks/data/useWallets";
+import { useCategories } from "../../hooks/data/useCategories";
+import { useGoals } from "../../hooks/data/useGoals";
+import { useGoalContributions } from "../../hooks/data/useGoalContributions";
+import { DashboardHeader } from "./components/DashboardHeader/DashboardHeader";
+import { BalanceCard } from "./components/BalanceCard/BalanceCard";
+import { SavingsCard } from "./components/SavingsCard/SavingsCard";
+import { RecentTransactions } from "./components/RecentTransactions/RecentTransactions";
+import { GoalsOverview } from "./components/GoalsOverview/GoalsOverview";
+import styles from "./DashboardPage.module.css";
+
+export function DashboardPage() {
+  const { transactions } = useTransactions();
+  const { wallets } = useWallets();
+  const { categories } = useCategories();
+  const { goals } = useGoals();
+  const { totalsByGoal } = useGoalContributions();
+
+  const income = transactions.filter((item) => item.type === "income").reduce((sum, item) => sum + item.amount, 0);
+  const expenses = transactions.filter((item) => item.type === "expense").reduce((sum, item) => sum + item.amount, 0);
+  const balance = wallets.reduce((sum, wallet) => sum + wallet.openingBalance, 0) + transactions.reduce((sum, item) => {
+    const signed = item.type === "income" ? item.amount : -item.amount;
+    return sum + signed;
+  }, 0);
+
+  return <div className={styles.page}>
+    <DashboardHeader />
+    <section className={styles.stats} aria-label="Financial summary">
+      <BalanceCard balance={balance} walletCount={wallets.length} />
+      <Card className={styles.metric}><span>Total income</span><strong className={styles.income}>{income.toLocaleString("en-US")} T</strong><small>All recorded income</small></Card>
+      <Card className={styles.metric}><span>Total expenses</span><strong className={styles.expense}>{expenses.toLocaleString("en-US")} T</strong><small>All recorded expenses</small></Card>
+      <SavingsCard income={income} expenses={expenses} />
+    </section>
+    <section className={styles.charts} aria-label="Financial charts">
+      <IncomeExpenseChart income={income} expenses={expenses} />
+      <ExpenseCategoryChart transactions={transactions} categories={categories} />
+    </section>
+    <section className={styles.lower}>
+      <RecentTransactions transactions={transactions} categories={categories} wallets={wallets} />
+      <div className={styles.side}>
+        <Card className={styles.walletCard}><header><h2>Your wallets</h2><p>Balances by account</p></header>
+          {wallets.length === 0 ? <p className={styles.walletEmpty}>No wallets yet. Create your first wallet to get started.</p> :
+            wallets.map((wallet) => <div className={styles.walletLine} key={wallet.id}><span className={styles.walletDot} style={{ background: wallet.color ?? "#831A2E" }} /><span><strong>{wallet.name}</strong><small>{wallet.type}</small></span><b>{wallet.openingBalance.toLocaleString("en-US")} T</b></div>)}
+        </Card>
+        <GoalsOverview goals={goals} totalsByGoal={totalsByGoal} />
+      </div>
+    </section>
+  </div>;
+}
