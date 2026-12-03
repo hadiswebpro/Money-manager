@@ -25,7 +25,7 @@ case"budgets/update":return{...state,budgets:state.budgets.map(x=>x.id===action.
 case"budgets/delete":return{...state,budgets:state.budgets.filter(x=>x.id!==action.payload)};
 case"goals/add":return{...state,goals:[...state.goals,action.payload]};
 case"goals/update":return{...state,goals:state.goals.map(x=>x.id===action.payload.id?action.payload:x)};
-case"goals/delete":return{...state,goals:state.goals.filter(x=>x.id!==action.payload)};
+case"goals/delete":return{...state,goals:state.goals.filter(x=>x.id!==action.payload),goalContributions:state.goalContributions.filter(x=>x.goalId!==action.payload)};
 case"goalContributions/add":return{...state,goalContributions:[...state.goalContributions,action.payload]};
 case"goalContributions/delete":return{...state,goalContributions:state.goalContributions.filter(x=>x.id!==action.payload)};
 case"recurringTransactions/add":return{...state,recurringTransactions:[...state.recurringTransactions,action.payload]};
