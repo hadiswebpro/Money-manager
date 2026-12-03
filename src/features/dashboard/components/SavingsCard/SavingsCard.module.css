@@ -1,0 +1,1 @@
+.card{min-width:0;padding:1.35rem;background:var(--surface,#25282d);border:1px solid var(--border,rgba(176,159,153,.18))}.label,.caption{color:var(--muted,#B09F99);font-size:.82rem}.amount{display:block;margin:1.1rem 0 .5rem;color:var(--rose,#CD9390);font-size:clamp(1.4rem,2.5vw,1.9rem);letter-spacing:-.04em;overflow-wrap:anywhere}.caption{display:block}
