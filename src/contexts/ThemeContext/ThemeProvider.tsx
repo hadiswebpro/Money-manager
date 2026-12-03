@@ -1,3 +1,36 @@
-import{createContext,useContext,useEffect,useMemo,useState,type ReactNode}from"react";type Theme="dark"|"light";interface ThemeValue{theme:Theme;toggleTheme:()=>void;}const ThemeContext=createContext<ThemeValue|undefined>(undefined);
-export function ThemeProvider({children}:{children:ReactNode}){const[theme,setTheme]=useState<Theme>(()=>localStorage.getItem("moneta.theme")==="light"?"light":"dark");useEffect(()=>{document.documentElement.dataset.theme=theme;localStorage.setItem("moneta.theme",theme);},[theme]);const value=useMemo(()=>({theme,toggleTheme:()=>setTheme(x=>x==="dark"?"light":"dark")}),[theme]);return <ThemeContext.Provider value={value}>{children}</ThemeContext.Provider>;}
-export function useTheme(){const context=useContext(ThemeContext);if(!context)throw new Error("useTheme must be used within ThemeProvider");return context;}
+import { useCallback, useEffect, useMemo, useState, type ReactNode } from "react";
+import { THEME_STORAGE_KEY } from "../../constants";
+import { ThemeContext } from "./ThemeContext";
+import type { Theme } from "./types";
+
+function getInitialTheme(): Theme {
+  if (typeof window === "undefined") return "dark";
+
+  try {
+    return window.localStorage.getItem(THEME_STORAGE_KEY) === "light" ? "light" : "dark";
+  } catch {
+    return "dark";
+  }
+}
+
+export function ThemeProvider({ children }: { children: ReactNode }) {
+  const [theme, setTheme] = useState<Theme>(getInitialTheme);
+
+  useEffect(() => {
+    document.documentElement.dataset.theme = theme;
+
+    try {
+      window.localStorage.setItem(THEME_STORAGE_KEY, theme);
+    } catch (error) {
+      console.error("Could not save theme preference", error);
+    }
+  }, [theme]);
+
+  const toggleTheme = useCallback(() => {
+    setTheme((current) => (current === "dark" ? "light" : "dark"));
+  }, []);
+
+  const value = useMemo(() => ({ theme, setTheme, toggleTheme }), [theme]);
+
+  return <ThemeContext.Provider value={value}>{children}</ThemeContext.Provider>;
+}
