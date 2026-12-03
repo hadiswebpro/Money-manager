@@ -1,0 +1,1 @@
+import{useContext}from"react";import{DataContext}from"../../contexts/DataContext/DataContext";export function useAppData(){const value=useContext(DataContext);if(!value)throw new Error("Data hooks must be used inside DataProvider");return value;}
