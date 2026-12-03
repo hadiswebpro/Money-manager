@@ -1,0 +1,1 @@
+import type{ChartDataPoint}from"../../../types";export interface DonutChartProps{data:ChartDataPoint[];colors?:string[];centerLabel?:string;centerValue?:string;}

@@ -1,0 +1,1 @@
+import styles from"./ChartTooltip.module.css";export function ChartTooltip({label,value}:{label:string;value:string}){return <div className={styles.root}><span>{label}</span><strong>{value}</strong></div>;}

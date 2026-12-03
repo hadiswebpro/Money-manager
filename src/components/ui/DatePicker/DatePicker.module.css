@@ -1,0 +1,1 @@
+.root{display:grid;gap:7px;min-width:0}.root label{font-size:11px;color:var(--muted);font-weight:650}.input{width:100%;min-width:0;padding:10px 12px;border:1px solid var(--border);border-radius:9px;background:var(--bg);color:var(--text);font:inherit;font-size:12px}.input:focus{outline:2px solid rgba(54,94,161,.3);border-color:var(--blue)}

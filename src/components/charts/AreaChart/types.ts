@@ -1,0 +1,1 @@
+import type{TimeSeriesDataPoint}from"../../../types";export interface AreaChartProps{data:TimeSeriesDataPoint[];color?:string;}

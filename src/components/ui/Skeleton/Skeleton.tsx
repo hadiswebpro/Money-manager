@@ -1,0 +1,1 @@
+import styles from"./Skeleton.module.css";export function Skeleton({width="100%",height=14,circle=false,className=""}:{width?:string|number;height?:string|number;circle?:boolean;className?:string}){return <span aria-hidden="true" className={[styles.root,circle?styles.circle:"",className].join(" ")} style={{width,height}}/>;}

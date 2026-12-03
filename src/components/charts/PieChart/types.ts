@@ -1,0 +1,1 @@
+import type{ChartDataPoint}from"../../../types";export interface PieChartProps{data:ChartDataPoint[];colors?:string[];}
