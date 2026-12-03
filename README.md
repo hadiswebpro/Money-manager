@@ -1,41 +1,33 @@
 # Moneta — Money Manager
 
-A responsive personal finance dashboard built with React, TypeScript and Vite.
+A responsive personal-finance application built with React, TypeScript and Vite.
 
-## Current features
-- Dark-first responsive dashboard and collapsible navigation
-- Transactions: create, edit, delete, search and filter
-- Wallets: opening balances, derived balances and wallet-to-wallet transfers
-- Categories: income and expense categories with default categories
-- Monthly budgets with category-specific spending progress
-- Savings goals with contribution history
-- Reports summary and CSV export
-- Activity calendar view
-- Light/dark appearance toggle
-- Browser-local persistence, JSON backup and restore
+## Features
+- Dashboard: total balances, income, expenses, net savings, spending breakdown, recent activity and goal progress.
+- Transactions: create, edit, delete, search and filter income and expenses.
+- Wallets: multiple accounts, opening balances, derived balances and wallet-to-wallet transfers.
+- Categories: separate income and expense categories, including editable custom categories and protected defaults.
+- Budgets: weekly, monthly and custom date ranges, category limits and progress alerts.
+- Goals: savings targets, dates, progress and contribution history.
+- Recurring schedules: daily, weekly, monthly and yearly transaction templates with pause/resume.
+- Reports: financial totals and CSV export.
+- Calendar: transaction activity grouped by date.
+- Settings: dark/light appearance, JSON backup and restore.
+- Local persistence: data is stored in this browser using localStorage.
 
 ## Architecture
-- React Context + useReducer for shared app data
-- Domain types in `src/types`
-- Data hooks in `src/hooks/data`
-- Reusable UI primitives in `src/components/ui`
-- Feature pages and their own components under `src/features`
-- Feature-specific dialogs live in their own `modals` folders
-- Wallet balances are derived from opening balance, transactions and transfers. Transfers do not affect income/expense totals.
+- React Context + useReducer for shared app data.
+- Domain models in `src/types`; data access through dedicated hooks in `src/hooks/data`.
+- Reusable components in `src/components`; feature pages/components/modals are separated under `src/features`.
+- Amounts are stored as whole Toman values.
+- Wallet balances derive from opening balance, income, expenses and transfers. Transfers do not affect income/expense totals.
 
 ## Getting started
 ```bash
 npm install
 npm run dev
-```
-
-Production build:
-```bash
 npm run build
 ```
 
-## Data and privacy
-All app data is kept in the current browser's local storage. It is not synced to a server. Export a JSON backup before clearing browser data. Amounts are stored as whole Toman values.
-
-## Roadmap
-Recurring transaction scheduling, complete reporting periods, richer chart types, advanced calendar interactions, PDF export and automated tests are not implemented yet.
+## Important limitations
+Recurring schedules are templates only; transactions are not auto-posted yet. Data is local to this browser and is not synchronized to a server. Reports are currently all-time summaries with CSV export; PDF and period-comparison reporting are not implemented yet.
