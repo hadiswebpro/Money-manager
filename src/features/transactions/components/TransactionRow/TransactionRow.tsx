@@ -1,3 +1,35 @@
-import type{Transaction}from"../../../../types";import{formatCurrency}from"../../../../utils/currency/formatCurrency";
-interface Props{transaction:Transaction;categoryName:string;walletName:string;onEdit:()=>void;onDelete:()=>void;}
-export function TransactionRow({transaction,categoryName,walletName,onEdit,onDelete}:Props){return <tr><td><strong>{transaction.title}</strong>{transaction.note&&<small>{transaction.note}</small>}</td><td>{categoryName}</td><td>{walletName}</td><td>{transaction.date}</td><td className={transaction.type==="income"?"positive":"negative"}>{transaction.type==="income"?"+":"−"}{formatCurrency(transaction.amount)}</td><td className="table-actions"><button className="text-button edit-action" onClick={onEdit}>Edit</button><button className="text-button" onClick={onDelete}>Delete</button></td></tr>;}
+import type { Transaction } from "../../../../types";
+import { formatCurrency } from "../../../../utils/currency/formatCurrency";
+import styles from "./TransactionRow.module.css";
+
+interface TransactionRowProps {
+  transaction: Transaction;
+  categoryName: string;
+  categoryColor?: string;
+  walletName: string;
+  onEdit: () => void;
+  onDelete: () => void;
+}
+
+export function TransactionRow({ transaction, categoryName, categoryColor, walletName, onEdit, onDelete }: TransactionRowProps) {
+  return (
+    <tr className={styles.row}>
+      <td className={styles.transactionCell}>
+        <strong>{transaction.title}</strong>
+        {transaction.note && <small>{transaction.note}</small>}
+      </td>
+      <td><span className={styles.category}><i style={{ backgroundColor: categoryColor ?? "#2A3A55" }} />{categoryName}</span></td>
+      <td className={styles.wallet}>{walletName}</td>
+      <td className={styles.date}>{transaction.date}</td>
+      <td className={transaction.type === "income" ? styles.income : styles.expense}>
+        {transaction.type === "income" ? "+" : "−"}{formatCurrency(transaction.amount)}
+      </td>
+      <td>
+        <div className={styles.actions}>
+          <button type="button" className={styles.edit} onClick={onEdit}>Edit</button>
+          <button type="button" className={styles.delete} onClick={onDelete}>Delete</button>
+        </div>
+      </td>
+    </tr>
+  );
+}
