@@ -19,3 +19,22 @@
 @media(max-width:1050px){.stats{grid-template-columns:repeat(2,minmax(0,1fr))}.lower{grid-template-columns:1fr}}
 @media(max-width:700px){.charts{grid-template-columns:1fr}.stats{gap:.75rem}.metric{min-height:145px;padding:1rem .7rem}}
 @media(max-width:430px){.stats{grid-template-columns:1fr}}
+
+.chartCard{min-width:0;padding:1.35rem 1.4rem;background:linear-gradient(145deg,var(--surface),var(--surface-raised));}
+.chartHeading{display:flex;align-items:flex-start;justify-content:space-between;gap:1rem;margin-bottom:1.1rem}
+.chartHeading h2{margin:0;color:var(--text);font-family:"Playfair Display",serif;font-size:1.12rem;font-weight:700}
+.chartHeading p{margin:.35rem 0 0;color:var(--muted);font-size:.78rem;line-height:1.5}
+.chartIcon{display:grid;place-items:center;width:2.25rem;height:2.25rem;flex:0 0 2.25rem;border:1px solid rgba(131,26,46,.18);border-radius:12px;background:linear-gradient(145deg,rgba(131,26,46,.12),rgba(54,94,161,.1));color:var(--red);font-size:1.15rem}
+.chartSummary{display:grid;gap:.2rem;margin-bottom:.9rem}
+.chartSummary strong{color:var(--text);font-size:1.25rem;font-weight:800;letter-spacing:-.03em}
+.chartSummary span{color:var(--muted);font-size:.72rem}
+.chartEmpty{display:grid;min-height:180px;place-items:center;margin:0;padding:1rem;color:var(--muted);font-size:.85rem;text-align:center;line-height:1.7}
+.comparisonCard{grid-column:1/-1}
+.chartLegend{display:flex;gap:1.2rem;margin:.15rem 0 .4rem;color:var(--muted);font-size:.75rem}
+.chartLegend span{display:flex;align-items:center;gap:.45rem}
+.chartLegend i{width:.55rem;height:.55rem;border-radius:3px}
+.incomeKey{background:#365ea1}.expenseKey{background:#831a2e}
+.barComparison{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:1.5rem}
+.barComparison>div{min-width:0}
+.barComparison h3{margin:.55rem 0 0;color:var(--muted);font-size:.78rem;font-weight:650}
+@media(max-width:700px){.chartCard{padding:1.1rem}.comparisonCard{grid-column:auto}.barComparison{grid-template-columns:1fr;gap:1rem}}
