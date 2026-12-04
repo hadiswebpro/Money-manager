@@ -40,8 +40,9 @@ export function TransactionsPage() {
           <p className={styles.eyebrow}>MONEY IN · MONEY OUT</p>
           <h1>Transactions</h1>
           <p className={styles.subtitle}>Every movement, in one place.</p>
+          {wallets.length === 0 && <p className={styles.subtitle}>Create a wallet first in Wallets, then you can add transactions.</p>}
         </div>
-        <Button onClick={() => setCreateOpen(true)}>＋ Add transaction</Button>
+        <Button onClick={() => setCreateOpen(true)} disabled={wallets.length === 0}>＋ Add transaction</Button>
       </header>
 
       <section className={styles.summary} aria-label="Transaction summary">
@@ -64,8 +65,8 @@ export function TransactionsPage() {
           <div className={styles.empty}>
             <span className={styles.emptyIcon} aria-hidden="true">↗</span>
             <strong>{transactions.length === 0 ? "No transactions yet" : "No transactions found"}</strong>
-            <p>{transactions.length === 0 ? "Add your first income or expense to see it here." : "Try changing your search or filters."}</p>
-            {transactions.length === 0 && <Button onClick={() => setCreateOpen(true)}>Add your first transaction</Button>}
+            <p>{wallets.length === 0 ? "Add a wallet before recording income or expenses." : transactions.length === 0 ? "Add your first income or expense to see it here." : "Try changing your search or filters."}</p>
+            {transactions.length === 0 && wallets.length > 0 && <Button onClick={() => setCreateOpen(true)}>Add your first transaction</Button>}
           </div>
         ) : (
           <TransactionTable transactions={rows} categories={categories} wallets={wallets} onEdit={setEditing} onDelete={handleDelete} />
