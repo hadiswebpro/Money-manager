@@ -86,6 +86,20 @@ export function SettingsPage() {
       <Card className={styles.panel}>
         <div className={styles.row}>
           <div>
+            <h2>{isPersian ? "زبان برنامه" : "App language"}</h2>
+            <p className={styles.muted}>{isPersian ? "زبان و چیدمان برنامه را انتخاب کنید." : "Choose the app language and layout."}</p>
+          </div>
+          <div className={styles.languageSwitch} role="group" aria-label="App language">
+            <Button variant={language === "en" ? "primary" : "secondary"} onClick={() => setLanguage("en")}>English</Button>
+            <Button variant={language === "fa" ? "primary" : "secondary"} onClick={() => setLanguage("fa")}>فارسی</Button>
+          </div>
+        </div>
+        <p className={styles.muted}>{isPersian ? "تقویم شمسی و واحد پول تومان فعال می‌شود." : "Persian mode uses the Jalali calendar and Toman currency."}</p>
+      </Card>
+
+      <Card className={styles.panel}>
+        <div className={styles.row}>
+          <div>
             <h2>Appearance</h2>
             <p className={styles.muted}>Current theme: {theme}</p>
           </div>
