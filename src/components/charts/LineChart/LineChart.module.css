@@ -1,1 +1,5 @@
-.root{display:grid;gap:8px;min-height:160px}.root svg{width:100%;height:130px;overflow:visible}.labels{display:flex;justify-content:space-between;gap:6px}.labels small{overflow:hidden;color:var(--muted);font-size:9px;text-overflow:ellipsis;white-space:nowrap}
+.root{display:grid;gap:10px;min-height:178px;padding-top:5px}
+.root svg{width:100%;height:145px;overflow:visible;background:repeating-linear-gradient(to bottom,transparent 0,transparent 35px,var(--border) 36px,transparent 37px);border-bottom:1px solid var(--border);border-radius:8px}
+.root svg polyline{stroke-linecap:round;stroke-linejoin:round;filter:drop-shadow(0 3px 4px rgba(54,94,161,.16))}
+.labels{display:flex;justify-content:space-between;gap:6px}
+.labels small{overflow:hidden;color:var(--muted);font-size:9px;text-overflow:ellipsis;white-space:nowrap}
