@@ -132,3 +132,19 @@ th { letter-spacing: .06em; text-transform: uppercase; }
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { scroll-behavior: auto !important; animation-duration: .01ms !important; animation-iteration-count: 1 !important; transition-duration: .01ms !important; }
 }
+
+/* Refined overlay sidebar + richer motion */
+:root{--motion-fast:180ms;--motion-ui:280ms;--motion-spring:cubic-bezier(.2,.8,.2,1)}
+button,a,[role="button"]{-webkit-tap-highlight-color:transparent}
+button:not(:disabled){transition:transform var(--motion-fast) var(--motion-spring),filter var(--motion-fast) ease,box-shadow var(--motion-fast) ease}
+button:not(:disabled):active{transform:translateY(1px) scale(.985)}
+.card:nth-child(odd){animation-delay:.035s}
+.date-chip,.count-pill{backdrop-filter:blur(12px);transition:border-color .22s ease,background .22s ease,color .22s ease}
+.date-chip:hover,.count-pill:hover{border-color:color-mix(in srgb,var(--blue) 38%,var(--border));color:var(--text)}
+.stat-card--featured{background-size:150% 150%;animation:card-enter .55s var(--motion-spring) both,gradient-drift 9s ease-in-out infinite alternate}
+.transaction-icon,.wallet-dot,.category-swatch{transition:transform .25s var(--motion-spring),box-shadow .25s ease}
+.transaction-row:hover .transaction-icon{transform:rotate(-6deg) scale(1.08);box-shadow:0 5px 14px rgba(54,94,161,.16)}
+.toolbar input:hover,.toolbar select:hover,.field input:hover,.field select:hover,.field textarea:hover{border-color:color-mix(in srgb,var(--blue) 45%,var(--border))}
+.empty-state{animation:page-enter .45s var(--motion-spring) both}
+@keyframes gradient-drift{from{background-position:0% 50%}to{background-position:100% 50%}}
+@media(max-width:760px){.page-stack{gap:17px}.card:hover{transform:none}}
