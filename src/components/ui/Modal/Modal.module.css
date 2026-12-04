@@ -1,1 +1,11 @@
-.backdrop{position:fixed;inset:0;z-index:1000;display:grid;place-items:center;padding:20px;background:rgba(8,10,14,.72);backdrop-filter:blur(8px)}.dialog{width:100%;max-height:min(88vh,850px);overflow:auto;background:var(--surface);border:1px solid var(--border);border-radius:18px;box-shadow:var(--shadow)}.sm{max-width:400px}.md{max-width:560px}.lg{max-width:760px}.header{position:sticky;top:0;z-index:1;display:flex;align-items:center;justify-content:space-between;gap:16px;padding:18px 20px;background:var(--surface);border-bottom:1px solid var(--border)}.header h2{margin:0;font-size:15px}.header p{margin:5px 0 0;color:var(--muted);font-size:11px}.body{padding:20px}@media(max-width:560px){.backdrop{padding:10px;align-items:end}.dialog{max-height:92vh;border-radius:18px 18px 10px 10px}.body{padding:15px}}
+.backdrop{position:fixed;inset:0;z-index:1000;display:grid;place-items:center;padding:24px;background:transparent;backdrop-filter:none;overflow-y:auto}
+.dialog{position:relative;width:100%;max-height:min(86vh,820px);overflow:auto;margin:auto;background:var(--surface);border:2px solid var(--red);border-radius:20px;box-shadow:0 22px 70px rgba(20,33,61,.18),0 0 0 5px color-mix(in srgb,var(--red) 9%,transparent);animation:modal-pop .22s cubic-bezier(.2,.8,.2,1) both}
+.sm{max-width:410px}.md{max-width:550px}.lg{max-width:730px}
+.header{position:sticky;top:0;z-index:1;display:flex;align-items:center;justify-content:space-between;gap:16px;padding:20px 23px;background:var(--surface);border-bottom:1px solid var(--border)}
+.header h2{margin:0;font-family:"Playfair Display","DM Sans",serif;font-size:21px;font-weight:700;letter-spacing:-.02em;color:var(--navy)}
+:root[data-theme=dark] .header h2{color:var(--text)}
+.header p{margin:6px 0 0;color:var(--muted);font-size:12px}
+.body{padding:23px}
+@keyframes modal-pop{from{opacity:0;transform:translateY(12px) scale(.98)}to{opacity:1;transform:translateY(0) scale(1)}}
+@media(max-width:560px){.backdrop{padding:12px;align-items:center}.dialog{max-height:90vh;border-radius:17px}.body{padding:16px}.header{padding:16px}}
+@media(prefers-reduced-motion:reduce){.dialog{animation:none}}
