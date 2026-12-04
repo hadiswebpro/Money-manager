@@ -4,33 +4,27 @@ import { ThemeContext } from "./ThemeContext";
 import type { Theme } from "./types";
 
 function getInitialTheme(): Theme {
-  if (typeof window === "undefined") return "dark";
-
+  if (typeof window === "undefined") return "light";
   try {
-    return window.localStorage.getItem(THEME_STORAGE_KEY) === "light" ? "light" : "dark";
+    return window.localStorage.getItem(THEME_STORAGE_KEY) === "dark" ? "dark" : "light";
   } catch {
-    return "dark";
+    return "light";
   }
 }
 
 export function ThemeProvider({ children }: { children: ReactNode }) {
   const [theme, setTheme] = useState<Theme>(getInitialTheme);
-
   useEffect(() => {
     document.documentElement.dataset.theme = theme;
-
     try {
       window.localStorage.setItem(THEME_STORAGE_KEY, theme);
     } catch (error) {
       console.error("Could not save theme preference", error);
     }
   }, [theme]);
-
   const toggleTheme = useCallback(() => {
     setTheme((current) => (current === "dark" ? "light" : "dark"));
   }, []);
-
   const value = useMemo(() => ({ theme, setTheme, toggleTheme }), [theme]);
-
   return <ThemeContext.Provider value={value}>{children}</ThemeContext.Provider>;
 }
