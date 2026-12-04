@@ -3,7 +3,7 @@ import { LineChart } from "../../components/charts/LineChart/LineChart";
 import { BarChart } from "../../components/charts/BarChart/BarChart";
 import { DonutChart } from "../../components/charts/DonutChart/DonutChart";
 import type { ChartDataPoint, TimeSeriesDataPoint } from "../../types";
-import { formatCurrency } from "../../utils/currency/formatCurrency";
+import { formatCurrency, formatNumber } from "../../utils/currency/formatCurrency";
 import { useTransactions } from "../../hooks/data/useTransactions";
 import { useWallets } from "../../hooks/data/useWallets";
 import { useCategories } from "../../hooks/data/useCategories";
@@ -82,8 +82,8 @@ export function DashboardPage() {
     <DashboardHeader />
     <section className={styles.stats} aria-label="Financial summary">
       <BalanceCard balance={balance} walletCount={wallets.length} />
-      <Card className={styles.metric}><span>Total income</span><strong className={styles.income}>{income.toLocaleString("en-US")} T</strong><small>All recorded income</small></Card>
-      <Card className={styles.metric}><span>Total expenses</span><strong className={styles.expense}>{expenses.toLocaleString("en-US")} T</strong><small>All recorded expenses</small></Card>
+      <Card className={styles.metric}><span>Total income</span><strong className={styles.income}>{formatCurrency(income)}</strong><small>All recorded income</small></Card>
+      <Card className={styles.metric}><span>Total expenses</span><strong className={styles.expense}>{formatCurrency(expenses)}</strong><small>All recorded expenses</small></Card>
       <SavingsCard income={income} expenses={expenses} />
     </section>
 
@@ -113,7 +113,7 @@ export function DashboardPage() {
         </div>
         {categorySpending.length === 0
           ? <p className={styles.chartEmpty}>No expense transactions yet. Your category chart will appear here.</p>
-          : <DonutChart data={categorySpending} colors={chartPalette} centerLabel="Expenses" centerValue={categoryTotal.toLocaleString("en-US")} />}
+          : <DonutChart data={categorySpending} colors={chartPalette} centerLabel="Expenses" centerValue={formatNumber(categoryTotal)} />}
       </Card>
 
       <Card className={`${styles.chartCard} ${styles.comparisonCard}`}>
@@ -137,7 +137,7 @@ export function DashboardPage() {
       <div className={styles.side}>
         <Card className={styles.walletCard}><header><h2>Your wallets</h2><p>Balances by account</p></header>
           {wallets.length === 0 ? <p className={styles.walletEmpty}>No wallets yet. Create your first wallet to get started.</p> :
-            wallets.map((wallet) => <div className={styles.walletLine} key={wallet.id}><span className={styles.walletDot} style={{ background: wallet.color ?? "#831A2E" }} /><span><strong>{wallet.name}</strong><small>{wallet.type}</small></span><b>{wallet.openingBalance.toLocaleString("en-US")} T</b></div>)}
+            wallets.map((wallet) => <div className={styles.walletLine} key={wallet.id}><span className={styles.walletDot} style={{ background: wallet.color ?? "#831A2E" }} /><span><strong>{wallet.name}</strong><small>{wallet.type}</small></span><b>{formatCurrency(wallet.openingBalance)}</b></div>)}
         </Card>
         <GoalsOverview goals={goals} totalsByGoal={totalsByGoal} />
       </div>
