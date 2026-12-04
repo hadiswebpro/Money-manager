@@ -19,3 +19,6 @@
 :global(html[dir="rtl"]) .page,:global(html[dir="rtl"]) .panel{text-align:right}
 :global(html[dir="rtl"]) .heading>div{text-align:right}
 :global(html[dir="rtl"]) .row{flex-direction:row-reverse}
+
+.languageSwitch{display:flex;gap:8px;align-items:center;flex-wrap:wrap}.languageSwitch button{min-width:94px}
+:global(html[dir="rtl"]) .heading,:global(html[dir="rtl"]) .row{direction:rtl}
