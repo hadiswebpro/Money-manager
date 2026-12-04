@@ -16,7 +16,7 @@ import { RecentTransactions } from "./components/RecentTransactions/RecentTransa
 import { GoalsOverview } from "./components/GoalsOverview/GoalsOverview";
 import styles from "./DashboardPage.module.css";
 
-const chartPalette = ["#831a2e", "#365ea1", "#cd9391", "#2a3a55", "#b09f99", "#6d7897"];
+const chartPalette = ["#831a2e", "#365ea1", "#8bd9a8", "#cd9391", "#2a3a55", "#b09f99"];
 
 export function DashboardPage() {
   const { transactions } = useTransactions();
@@ -99,7 +99,7 @@ export function DashboardPage() {
         </div>
         {transactions.length === 0
           ? <p className={styles.chartEmpty}>Add transactions to see your cash flow trend.</p>
-          : <LineChart data={cashFlowTrend} color="#831a2e" />}
+          : <LineChart data={cashFlowTrend} color="#8bd9a8" />}
       </Card>
 
       <Card className={styles.chartCard}>
@@ -126,7 +126,7 @@ export function DashboardPage() {
           <span><i className={styles.expenseKey} />Expenses</span>
         </div>
         <div className={styles.barComparison}>
-          <div><h3>Income</h3><BarChart data={monthlyIncome} color="#365ea1" /></div>
+          <div><h3>Income</h3><BarChart data={monthlyIncome} color="#8bd9a8" /></div>
           <div><h3>Expenses</h3><BarChart data={monthlyExpenses} color="#831a2e" /></div>
         </div>
       </Card>
