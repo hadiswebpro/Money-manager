@@ -1,0 +1,1 @@
+export function formatDate(date:Date|string,options:Intl.DateTimeFormatOptions={day:"numeric",month:"short",year:"numeric"}):string{const value=typeof date==="string"?new Date(date+"T00:00:00"):date;const fa=typeof window!=="undefined"&&window.localStorage.getItem("moneta.language.v1")==="fa";return new Intl.DateTimeFormat(fa?"fa-IR-u-ca-persian":"en-US",options).format(value);}
