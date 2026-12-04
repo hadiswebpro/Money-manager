@@ -14,3 +14,8 @@
 .fileLabel:hover{border-color:var(--blue)}
 .fileInput{display:none}
 @media(max-width:600px){.heading,.row{align-items:flex-start;flex-direction:column}.actions{width:100%}}
+
+.languageSelect{min-width:150px;min-height:42px;padding:0 14px;border:1px solid color-mix(in srgb,var(--red) 28%,var(--border));border-radius:11px;background:var(--surface);color:var(--text);font:inherit}
+:global(html[dir="rtl"]) .page,:global(html[dir="rtl"]) .panel{text-align:right}
+:global(html[dir="rtl"]) .heading>div{text-align:right}
+:global(html[dir="rtl"]) .row{flex-direction:row-reverse}
