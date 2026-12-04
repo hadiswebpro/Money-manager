@@ -1,4 +1,5 @@
 import { useContext } from "react";
+import { useLanguage } from "../../contexts/LanguageContext/useLanguage";
 import type { ChangeEvent } from "react";
 import { Card } from "../../components/ui/Card/Card";
 import { Button } from "../../components/ui/Button/Button";
@@ -10,6 +11,7 @@ import styles from "./SettingsPage.module.css";
 export function SettingsPage() {
   const themeContext = useContext(ThemeContext);
   const { state, dispatch } = useAppData();
+  const { language, setLanguage, isPersian } = useLanguage();
 
   if (!themeContext) {
     throw new Error("SettingsPage must be used inside ThemeProvider");
