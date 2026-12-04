@@ -88,13 +88,10 @@ const dictionary:Record<string,string>={
   "Language & region": "زبان و منطقه",
   "Interface language, writing direction, calendar and currency.": "زبان رابط کاربری، جهت نوشتار، تقویم و واحد پول.",
   "Persian mode is active: Jalali calendar and Toman currency.": "حالت فارسی فعال است: تقویم شمسی و واحد پول تومان.",
-  "Settings": "تنظیمات",
   "Appearance and data protection.": "تنظیمات ظاهری و حفاظت از اطلاعات.",
   "App language": "زبان برنامه",
   "Choose the app language and layout.": "زبان و چیدمان برنامه را انتخاب کنید.",
   "Persian mode uses the Jalali calendar and Toman currency.": "در حالت فارسی از تقویم شمسی و واحد پول تومان استفاده می‌شود.",
-  "Appearance": "ظاهر",
-  "Backup & restore": "پشتیبان‌گیری و بازیابی",
   "Your wallets": "کیف پول‌های شما",
   "Balances by account": "موجودی حساب‌ها",
   "No wallets yet. Create your first wallet to get started.": "هنوز کیف پولی ندارید. برای شروع اولین کیف پول خود را بسازید.",
@@ -112,12 +109,7 @@ const dictionary:Record<string,string>={
   "No expense transactions yet. Your category chart will appear here.": "هنوز هزینه‌ای ثبت نشده است. نمودار دسته‌بندی اینجا نمایش داده می‌شود.",
   "Monthly comparison": "مقایسهٔ ماهانه",
   "Income and expenses across the last 6 months": "مقایسهٔ درآمد و هزینه در شش ماه اخیر",
-  "Income": "درآمد",
-  "Expenses": "هزینه‌ها",
   "Uncategorized": "بدون دسته‌بندی",
-  "Calendar": "تقویم",
-  "Explore dates with recorded transactions.": "روزهای دارای تراکنش را بررسی کنید.",
-  "No activity to show yet.": "هنوز فعالیتی برای نمایش وجود ندارد."
 };
 const reverse=Object.fromEntries(Object.entries(dictionary).map(([en,fa])=>[fa,en]));
 function getInitialLanguage():Language{try{return window.localStorage.getItem(KEY)==="fa"?"fa":"en";}catch{return"en";}}
