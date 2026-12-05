@@ -185,6 +185,13 @@ const dictionary:Record<string,string>={
   "Filter": "فیلتر",
   "Apply": "اعمال",
   "Clear": "پاک کردن",
+  "Add to goal": "افزودن به هدف",
+  "day": "روز",
+  "week": "هفته",
+  "month": "ماه",
+  "year": "سال",
+  "Daily": "روزانه",
+  "Yearly": "سالانه",
 };
 const reverse=Object.fromEntries(Object.entries(dictionary).map(([en,fa])=>[fa,en]));
 function getInitialLanguage():Language{try{return window.localStorage.getItem(KEY)==="fa"?"fa":"en";}catch{return"en";}}
