@@ -17,5 +17,5 @@
 :global(html[dir="rtl"]) .root>div:first-child{direction:rtl;text-align:right}
 :global(html[dir="rtl"]) .right{direction:rtl;flex-direction:row-reverse}
 :global(html[dir="rtl"]) .brand{margin-left:0;margin-right:12px;padding:7px 8px 7px 12px}
-:global(html[dir="rtl"]) .root:after{left:auto;right:clamp(22px,3vw,46px)}
-@media(max-width:760px){:global(html[dir="rtl"]) .root:after{right:15px}:global(html[dir="rtl"]) .brand{margin-right:3px;padding:5px 6px 5px 8px}}
+:global(html[dir="rtl"]) .root:after{left:clamp(22px,3vw,46px);right:auto}
+@media(max-width:760px){:global(html[dir="rtl"]) .root:after{left:15px;right:auto}:global(html[dir="rtl"]) .brand{margin-right:3px;padding:5px 6px 5px 8px}}
