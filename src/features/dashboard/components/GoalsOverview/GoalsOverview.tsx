@@ -6,7 +6,8 @@ import { useLanguage } from "../../../../contexts/LanguageContext/useLanguage";
 
 interface GoalsOverviewProps { goals: Goal[]; totalsByGoal: Record<string, number>; }
 
-export function GoalsOverview({ goals, totalsByGoal }: GoalsOverviewProps) {\n  const { isPersian } = useLanguage();
+export function GoalsOverview({ goals, totalsByGoal }: GoalsOverviewProps) {
+  const { isPersian } = useLanguage();
   const activeGoals = goals.filter((goal) => goal.status === "active").slice(0, 4);
   return <Card className={styles.card}>
     <header className={styles.heading}><div><h2>{isPersian ? "پیشرفت هدف‌ها" : "Goal progress"}</h2><p>{isPersian ? "مراحل پیشرفت پس‌انداز شما" : "Your savings milestones"}</p></div><span>{activeGoals.length} {isPersian ? "فعال" : "active"}</span></header>
