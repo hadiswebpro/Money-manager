@@ -1,6 +1,7 @@
 import type { Transaction } from "../../../../types";
 import { formatCurrency } from "../../../../utils/currency/formatCurrency";
 import styles from "./TransactionRow.module.css";
+import { useLanguage } from "../../../../contexts/LanguageContext/useLanguage";
 
 interface TransactionRowProps {
   transaction: Transaction;
@@ -12,6 +13,7 @@ interface TransactionRowProps {
 }
 
 export function TransactionRow({ transaction, categoryName, categoryColor, walletName, onEdit, onDelete }: TransactionRowProps) {
+  const { isPersian } = useLanguage();
   return (
     <tr className={styles.row}>
       <td className={styles.transactionCell}>
@@ -26,8 +28,8 @@ export function TransactionRow({ transaction, categoryName, categoryColor, walle
       </td>
       <td>
         <div className={styles.actions}>
-          <button type="button" className={styles.edit} onClick={onEdit}>Edit</button>
-          <button type="button" className={styles.delete} onClick={onDelete}>Delete</button>
+          <button type="button" className={styles.edit} onClick={onEdit}>{isPersian ? "ویرایش" : "Edit"}</button>
+          <button type="button" className={styles.delete} onClick={onDelete}>{isPersian ? "حذف" : "Delete"}</button>
         </div>
       </td>
     </tr>
