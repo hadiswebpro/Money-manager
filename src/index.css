@@ -116,12 +116,28 @@ button:not(:disabled){transition:transform .18s ease,filter .18s ease,box-shadow
 }
 
 html[lang="fa"],html[lang="fa"] body,html[lang="fa"] button,html[lang="fa"] input,html[lang="fa"] select,html[lang="fa"] textarea{font-family:"Vazirmatn","DM Sans",sans-serif}
-html[dir="rtl"] body{text-align:right}
-html[dir="rtl"] .page-heading,html[dir="rtl"] .page-heading>div:first-child{text-align:right}
 html[dir="rtl"] .page-heading{flex-direction:row-reverse}
 html[dir="rtl"] .section-heading{flex-direction:row-reverse}
 html[dir="rtl"] .transaction-row,html[dir="rtl"] .wallet-line{flex-direction:row-reverse}
 html[dir="rtl"] .transaction-info,html[dir="rtl"] .wallet-line div{text-align:right}
-html[dir="rtl"] .field,html[dir="rtl"] .notice-card{text-align:right}
-html[dir="rtl"] th,html[dir="rtl"] td{text-align:right}
 html[dir="rtl"] .toolbar{direction:rtl}
+
+/* Mirror only directional layout and left/right text; preserve centered content and chart geometry. */
+html[dir="rtl"] .page-heading>div:first-child,
+html[dir="rtl"] .heading>div:first-child,
+html[dir="rtl"] .eyebrow,
+html[dir="rtl"] .subtitle,
+html[dir="rtl"] .page-heading .muted,
+html[dir="rtl"] .field,
+html[dir="rtl"] .field label,
+html[dir="rtl"] .notice-card,
+html[dir="rtl"] .transaction-info,
+html[dir="rtl"] .wallet-line div,
+html[dir="rtl"] .panel,
+html[dir="rtl"] th,
+html[dir="rtl"] td{text-align:start}
+html[dir="rtl"] .page-heading{direction:rtl}
+html[dir="rtl"] .page-heading .heading-actions{margin-left:0;margin-right:auto}
+html[dir="rtl"] .toolbar{direction:rtl}
+html[dir="rtl"] input,html[dir="rtl"] select,html[dir="rtl"] textarea{ text-align:start }
+html[dir="rtl"] .stat-card,html[dir="rtl"] .card,html[dir="rtl"] .empty-state,html[dir="rtl"] .section-heading,html[dir="rtl"] .form-actions{text-align:center}
