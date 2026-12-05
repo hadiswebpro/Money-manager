@@ -10,8 +10,10 @@ import { useTransactions } from "../../hooks/data/useTransactions";
 import { useCategories } from "../../hooks/data/useCategories";
 import { useWallets } from "../../hooks/data/useWallets";
 import styles from "./TransactionsPage.module.css";
+import { useLanguage } from "../../contexts/LanguageContext/useLanguage";
 
 export function TransactionsPage() {
+  const { isPersian } = useLanguage();
   const { transactions, addTransaction, updateTransaction, deleteTransaction } = useTransactions();
   const { categories } = useCategories();
   const { wallets } = useWallets();
@@ -30,27 +32,27 @@ export function TransactionsPage() {
     .sort((a, b) => b.date.localeCompare(a.date)), [transactions, filter, query, fromDate, toDate]);
 
   function handleDelete(id: string) {
-    if (window.confirm("Delete this transaction? This action cannot be undone.")) deleteTransaction(id);
+    if (window.confirm(isPersian ? "این تراکنش حذف شود؟ این کار قابل بازگشت نیست." : "Delete this transaction? This action cannot be undone.")) deleteTransaction(id);
   }
 
   return (
     <main className={styles.page}>
       <header className={styles.heading}>
         <div>
-          <p className={styles.eyebrow}>MONEY IN · MONEY OUT</p>
-          <h1>Transactions</h1>
-          <p className={styles.subtitle}>Every movement, in one place.</p>
-          {wallets.length === 0 && <p className={styles.subtitle}>Create a wallet first in Wallets, then you can add transactions.</p>}
+          <p className={styles.eyebrow}>{isPersian ? "ورودی و خروجی پول" : "MONEY IN · MONEY OUT"}</p>
+          <h1>{isPersian ? "تراکنش‌ها" : "Transactions"}</h1>
+          <p className={styles.subtitle}>{isPersian ? "تمام جابه‌جایی‌های مالی در یک‌جا." : "Every movement, in one place."}</p>
+          {wallets.length === 0 && <p className={styles.subtitle}>{isPersian ? "ابتدا در بخش کیف پول‌ها یک کیف پول بسازید؛ سپس می‌توانید تراکنش ثبت کنید." : "Create a wallet first in Wallets, then you can add transactions."}</p>}
         </div>
-        <Button onClick={() => setCreateOpen(true)} disabled={wallets.length === 0}>＋ Add transaction</Button>
+        <Button onClick={() => setCreateOpen(true)} disabled={wallets.length === 0}>{isPersian ? "＋ افزودن تراکنش" : "＋ Add transaction"}</Button>
       </header>
 
       <section className={styles.summary} aria-label="Transaction summary">
         <Card className={styles.summaryCard}>
-          <span>Total records</span><strong>{transactions.length.toLocaleString("en-US")}</strong>
+          <span>{isPersian ? "تعداد کل تراکنش‌ها" : "Total records"}</span><strong>{transactions.length.toLocaleString("en-US")}</strong>
         </Card>
         <Card className={styles.summaryCard}>
-          <span>Showing</span><strong>{rows.length.toLocaleString("en-US")}</strong>
+          <span>{isPersian ? "تعداد نمایش‌داده‌شده" : "Showing"}</span><strong>{rows.length.toLocaleString("en-US")}</strong>
         </Card>
       </section>
 
@@ -64,9 +66,9 @@ export function TransactionsPage() {
         {rows.length === 0 ? (
           <div className={styles.empty}>
             <span className={styles.emptyIcon} aria-hidden="true">↗</span>
-            <strong>{transactions.length === 0 ? "No transactions yet" : "No transactions found"}</strong>
-            <p>{wallets.length === 0 ? "Add a wallet before recording income or expenses." : transactions.length === 0 ? "Add your first income or expense to see it here." : "Try changing your search or filters."}</p>
-            {transactions.length === 0 && wallets.length > 0 && <Button onClick={() => setCreateOpen(true)}>Add your first transaction</Button>}
+            <strong>{transactions.length === 0 ? (isPersian ? "هنوز تراکنشی ثبت نشده" : "No transactions yet") : (isPersian ? "تراکنشی پیدا نشد" : "No transactions found")}</strong>
+            <p>{wallets.length === 0 ? (isPersian ? "پیش از ثبت درآمد یا هزینه، یک کیف پول بسازید." : "Add a wallet before recording income or expenses.") : transactions.length === 0 ? (isPersian ? "اولین درآمد یا هزینه‌تان را ثبت کنید تا اینجا نمایش داده شود." : "Add your first income or expense to see it here.") : (isPersian ? "عبارت جست‌وجو یا فیلترها را تغییر دهید." : "Try changing your search or filters.")}</p>
+            {transactions.length === 0 && wallets.length > 0 && <Button onClick={() => setCreateOpen(true)}>{isPersian ? "ثبت اولین تراکنش" : "Add your first transaction"}</Button>}
           </div>
         ) : (
           <TransactionTable transactions={rows} categories={categories} wallets={wallets} onEdit={setEditing} onDelete={handleDelete} />
