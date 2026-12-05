@@ -1,1 +1,1 @@
-.root p{margin:0 0 20px;color:var(--muted);font-size:12px;line-height:1.6}.root>div{display:flex;justify-content:flex-end;gap:8px}
+.root{padding:18px;border:1px solid color-mix(in srgb,var(--red) 35%,var(--navy));border-radius:14px;background:linear-gradient(135deg,color-mix(in srgb,var(--navy) 10%,var(--surface)),color-mix(in srgb,var(--red) 9%,var(--surface)));box-shadow:inset 0 1px 0 rgba(255,255,255,.04)}.root p{margin:0 0 20px;color:var(--muted);font-size:13px;line-height:1.8}.root>div{display:flex;justify-content:flex-end;gap:8px}.root button{min-width:88px}
