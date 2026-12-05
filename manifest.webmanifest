@@ -1,0 +1,18 @@
+{
+  "name": "Moneta — Money Manager",
+  "short_name": "Moneta",
+  "description": "A calm, minimal personal finance manager.",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#1d1f22",
+  "theme_color": "#1d1f22",
+  "icons": [
+    {
+      "src": "./favicon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any maskable"
+    }
+  ]
+}
