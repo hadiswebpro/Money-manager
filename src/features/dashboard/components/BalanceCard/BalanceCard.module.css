@@ -1,1 +1,4 @@
 .card{min-width:0;padding:1.35rem;background:linear-gradient(135deg,rgba(131,26,46,.42),rgba(42,58,85,.72)),var(--surface,#25282d);border:1px solid rgba(205,147,144,.22)}.topline{display:flex;align-items:center;justify-content:space-between}.label,.caption{color:var(--muted,#B09F99);font-size:.82rem}.icon{display:grid;place-items:center;width:2.1rem;height:2.1rem;border-radius:.75rem;background:rgba(245,239,237,.08);color:var(--rose,#CD9390)}.amount{display:block;margin:1.1rem 0 .5rem;color:var(--text,#F5EFED);font-size:clamp(1.5rem,3vw,2rem);letter-spacing:-.04em;overflow-wrap:anywhere}.caption{display:block}
+
+/* Improve the green balance figure contrast on the dark gradient card in light mode. */
+.amount{color:#9be7b4;font-weight:850}
