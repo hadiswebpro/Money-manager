@@ -15,3 +15,9 @@
 :global(:root[data-theme=dark]) .panel h2{color:var(--text)}
 .export{justify-self:start}
 @media(max-width:650px){.stats{grid-template-columns:1fr}.heading{align-items:flex-start;flex-direction:column}}
+
+:global(html[dir="rtl"]) .heading{direction:rtl;flex-direction:row-reverse}
+:global(html[dir="rtl"]) .heading>div{text-align:right;margin-left:auto;margin-right:0}
+:global(html[dir="rtl"]) .panel{direction:rtl;text-align:right}
+:global(html[dir="rtl"]) .panel h2,:global(html[dir="rtl"]) .panel p{text-align:right}
+:global(html[dir="rtl"]) .export{justify-self:end}
