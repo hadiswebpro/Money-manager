@@ -155,3 +155,35 @@ html[dir="rtl"] .notice-card{text-align:right}
 html[dir="rtl"] .section-heading{direction:rtl}
 html[dir="rtl"] .section-heading>div:first-child{text-align:right}
 html[dir="rtl"] .export-actions,html[dir="rtl"] .actions{direction:rtl;justify-content:flex-start}
+
+
+/* Recurring schedules: keep each field aligned and action buttons on one line. */
+.recurring-card{display:grid!important;grid-template-columns:minmax(0,1fr) minmax(0,1fr) minmax(0,1.1fr) minmax(0,2fr) minmax(0,1fr) auto auto;align-items:center;gap:12px!important;text-align:center}
+.recurring-cell{display:grid;gap:5px;min-width:0;text-align:center}
+.recurring-cell>span{color:var(--muted);font-size:11px;font-weight:700}
+.recurring-cell>strong{font-size:13px;overflow-wrap:anywhere;text-align:center}
+.recurring-schedule>strong{line-height:1.55}
+.recurring-value>strong{white-space:nowrap;text-align:center}
+.recurring-status{justify-self:center;white-space:nowrap}
+.recurring-actions{display:flex;align-items:center;justify-content:center;flex-wrap:nowrap;gap:6px;white-space:nowrap}
+.recurring-actions button{flex:0 0 auto;white-space:nowrap}
+html[dir="rtl"] .recurring-card,
+html[dir="rtl"] .recurring-cell,
+html[dir="rtl"] .recurring-cell>strong,
+html[dir="rtl"] .recurring-value>strong{ text-align:center }
+@media(max-width:1050px){
+  .recurring-card{grid-template-columns:repeat(3,minmax(0,1fr))}
+  .recurring-schedule{grid-column:span 2}
+  .recurring-actions{grid-column:span 2;justify-self:center}
+}
+@media(max-width:760px){
+  .recurring-card{grid-template-columns:repeat(2,minmax(0,1fr));align-items:center}
+  .recurring-schedule,.recurring-actions{grid-column:1/-1}
+  .recurring-actions{justify-self:center}
+  .recurring-status{justify-self:center}
+}
+
+/* Keep Persian dashboard wallet names on the right and balances on the left. */
+html[dir="rtl"] .walletLine{flex-direction:row-reverse}
+html[dir="rtl"] .walletLine>span:nth-child(2){text-align:right}
+html[dir="rtl"] .walletLine>b{text-align:left}
