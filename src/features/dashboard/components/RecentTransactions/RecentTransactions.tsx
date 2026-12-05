@@ -6,7 +6,8 @@ import { useLanguage } from "../../../../contexts/LanguageContext/useLanguage";
 
 interface RecentTransactionsProps { transactions: Transaction[]; categories: Category[]; wallets: Wallet[]; }
 
-export function RecentTransactions({ transactions, categories, wallets }: RecentTransactionsProps) {\n  const { isPersian } = useLanguage();
+export function RecentTransactions({ transactions, categories, wallets }: RecentTransactionsProps) {
+  const { isPersian } = useLanguage();
   const recent = [...transactions].sort((a, b) => b.date.localeCompare(a.date)).slice(0, 6);
   return <Card className={styles.card}>
     <header className={styles.heading}><div><h2>{isPersian ? "فعالیت‌های اخیر" : "Recent activity"}</h2><p>{isPersian ? "آخرین تراکنش‌های شما" : "Your latest transactions"}</p></div><span className={styles.count}>{transactions.length} {isPersian ? "مورد" : "total"}</span></header>
