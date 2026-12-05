@@ -1,0 +1,118 @@
+/* Persian-only layout overrides. English layout remains governed by index.css. */
+html[dir="rtl"] .wallets-page > .page-heading,
+html[dir="rtl"] .categories-page > .page-heading {
+  direction: ltr;
+  flex-direction: row-reverse;
+  justify-content: space-between;
+  align-items: center;
+  width: 100%;
+}
+
+html[dir="rtl"] .wallets-page > .page-heading > div:first-child,
+html[dir="rtl"] .categories-page > .page-heading > div:first-child {
+  direction: rtl;
+  order: 2;
+  flex: 1 1 auto;
+  min-width: 0;
+  margin: 0;
+  text-align: right;
+}
+
+html[dir="rtl"] .wallets-page > .page-heading > .heading-actions,
+html[dir="rtl"] .categories-page > .page-heading > .heading-actions {
+  direction: rtl;
+  order: 1;
+  flex: 0 0 auto;
+  display: flex;
+  flex-direction: row;
+  align-items: center;
+  justify-content: flex-start;
+  gap: 10px;
+  margin: 0 auto 0 0;
+}
+
+html[dir="rtl"] .categories-page > .page-heading > .heading-actions .segmented {
+  direction: rtl;
+}
+
+/* Card is a CSS-module section, not a global .card element. */
+html[dir="rtl"] .wallets-page > section .section-heading {
+  direction: ltr;
+  display: flex;
+  flex-direction: row-reverse;
+  justify-content: space-between;
+  align-items: center;
+  width: 100%;
+}
+
+html[dir="rtl"] .wallets-page > section .section-heading > div:first-child {
+  direction: rtl;
+  order: 2;
+  flex: 1 1 auto;
+  min-width: 0;
+  margin: 0;
+  text-align: right;
+}
+
+html[dir="rtl"] .wallets-page > section .section-heading > .count-pill {
+  order: 1;
+  flex: 0 0 auto;
+  margin: 0 auto 0 0;
+}
+
+html[dir="rtl"] .wallets-page .transaction-row {
+  display: flex;
+  flex-direction: row;
+  justify-content: flex-start;
+  direction: rtl;
+  gap: 14px;
+}
+
+html[dir="rtl"] .wallets-page .transaction-row .transaction-icon {
+  display: none;
+}
+
+html[dir="rtl"] .wallets-page .transaction-row .transaction-info {
+  order: 1;
+  flex: 1 1 auto;
+  min-width: 0;
+  text-align: right;
+}
+
+html[dir="rtl"] .wallets-page .transaction-row > strong {
+  order: 2;
+  flex: 0 0 auto;
+  white-space: nowrap;
+}
+
+html[dir="rtl"] .wallets-page .transaction-row .text-button {
+  order: 3;
+  flex: 0 0 auto;
+  margin: 0 auto 0 0;
+}
+
+html[dir="rtl"] .settings-backup-actions {
+  direction: ltr;
+  justify-content: flex-start;
+}
+
+html[dir="rtl"] .settings-backup-actions > * {
+  direction: rtl;
+}
+
+@media (max-width: 700px) {
+  html[dir="rtl"] .wallets-page > .page-heading,
+  html[dir="rtl"] .categories-page > .page-heading {
+    align-items: flex-start;
+  }
+
+  html[dir="rtl"] .wallets-page > .page-heading > .heading-actions,
+  html[dir="rtl"] .categories-page > .page-heading > .heading-actions {
+    width: auto;
+    margin: 0 auto 0 0;
+  }
+
+  html[dir="rtl"] .wallets-page > section .section-heading {
+    align-items: flex-start;
+  }
+}
