@@ -120,20 +120,6 @@ const dictionary:Record<string,string>={
   "Goal progress": "پیشرفت هدف",
   "Your savings milestones": "مراحل پیشرفت پس‌انداز شما",
   "No active goals yet.": "هنوز هدف فعالی ندارید.",
-  "Every movement, in one place.": "تمام جابه‌جایی‌های مالی در یک‌جا.",
-  "Create a wallet first in Wallets, then you can add transactions.": "ابتدا در بخش کیف پول‌ها یک کیف پول بسازید؛ سپس می‌توانید تراکنش ثبت کنید.",
-  "Total records": "تعداد کل رکوردها",
-  "Showing": "نمایش",
-  "Add your first transaction": "ثبت اولین تراکنش",
-  "Cash, cards and bank accounts.": "پول نقد، کارت‌ها و حساب‌های بانکی.",
-  "Transfer history": "تاریخچهٔ انتقال‌ها",
-  "No transfers recorded.": "هنوز انتقالی ثبت نشده است.",
-  "Organize income and expenses.": "درآمدها و هزینه‌ها را دسته‌بندی کنید.",
-  "Track spending within weekly, monthly or custom limits.": "هزینه‌ها را در محدودیت‌های هفتگی، ماهانه یا دلخواه کنترل کنید.",
-  "Give your savings a destination.": "برای پس‌اندازتان هدف تعیین کنید.",
-  "Keep track of subscriptions and regular income.": "اشتراک‌ها و درآمدهای منظم را پیگیری کنید.",
-  "Your recorded financial activity.": "فعالیت‌های مالی ثبت‌شدهٔ شما.",
-  "Appearance and data protection.": "تنظیمات ظاهری و حفاظت از اطلاعات.",
 };
 const reverse=Object.fromEntries(Object.entries(dictionary).map(([en,fa])=>[fa,en]));
 function getInitialLanguage():Language{try{return window.localStorage.getItem(KEY)==="fa"?"fa":"en";}catch{return"en";}}
