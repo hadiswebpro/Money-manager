@@ -16,7 +16,7 @@
 .empty p{margin:0 0 .8rem;color:var(--muted);font-size:.9rem;max-width:28rem;line-height:1.7}
 @media(max-width:600px){.content{padding:.8rem}.summary{gap:.7rem}.heading{align-items:flex-start}}
 
-:global(html[dir="rtl"]) .heading{direction:rtl;flex-direction:row-reverse}
-:global(html[dir="rtl"]) .heading>div{width:100%;text-align:right;margin-left:auto;margin-right:0}
+:global(html[dir="rtl"]) .heading{direction:rtl;flex-direction:row}
+:global(html[dir="rtl"]) .heading>div{text-align:right;margin-left:0;margin-right:0}
 :global(html[dir="rtl"]) .heading h1,:global(html[dir="rtl"]) .eyebrow,:global(html[dir="rtl"]) .subtitle{text-align:right}
-:global(html[dir="rtl"]) .heading>button{margin-left:auto;margin-right:0}
+:global(html[dir="rtl"]) .heading>button{margin-left:0;margin-right:0}
