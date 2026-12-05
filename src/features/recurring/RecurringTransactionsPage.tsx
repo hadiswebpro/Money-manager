@@ -73,22 +73,18 @@ export function RecurringTransactionsPage() {
                   <span>{isPersian ? "حساب" : "Account"}</span>
                   <strong>{walletName}</strong>
                 </div>
-
                 <div className="recurring-cell recurring-category">
                   <span>{isPersian ? "دسته‌بندی" : "Category"}</span>
                   <strong>{categoryName}</strong>
                 </div>
-
                 <div className="recurring-cell recurring-name">
                   <span>{isPersian ? "عنوان" : "Name"}</span>
                   <strong>{item.title}</strong>
                 </div>
-
                 <div className="recurring-cell recurring-schedule">
                   <span>{isPersian ? "زمان‌بندی" : "Schedule"}</span>
                   <strong>{schedule}</strong>
                 </div>
-
                 <div className="recurring-cell recurring-value">
                   <span>{isPersian ? "مبلغ" : "Amount"}</span>
                   <strong className={item.type === "income" ? "positive" : "negative"}>
@@ -96,10 +92,15 @@ export function RecurringTransactionsPage() {
                   </strong>
                 </div>
 
-                <div className="recurring-actions">
+                <div className="recurring-status">
                   <span className={item.isActive ? "active-status" : "paused-status"}>
-                    {item.isActive ? (isPersian ? "فعال" : "Active") : (isPersian ? "متوقف" : "Paused")}
+                    {item.isActive
+                      ? (isPersian ? "فعال" : "Active")
+                      : (isPersian ? "غیرفعال" : "Inactive")}
                   </span>
+                </div>
+
+                <div className="recurring-actions">
                   <Button
                     size="sm"
                     variant="secondary"

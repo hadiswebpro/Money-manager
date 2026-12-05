@@ -221,3 +221,72 @@ html[dir="rtl"] .recurring-actions .paused-status {
     justify-content: flex-start;
   }
 }
+
+
+/* Recurring list spacing is shared by English and Persian. */
+.recurring-card {
+  display: grid !important;
+  grid-template-columns:
+    minmax(95px, .85fr)
+    minmax(95px, .85fr)
+    minmax(115px, 1fr)
+    minmax(155px, 1.35fr)
+    minmax(115px, .95fr)
+    minmax(85px, .65fr)
+    minmax(170px, 1.35fr);
+  align-items: center;
+  gap: 18px !important;
+}
+.recurring-card .recurring-cell {
+  display: grid;
+  gap: 6px;
+  min-width: 0;
+}
+.recurring-card .recurring-cell > span {
+  color: var(--muted);
+  font-size: 11px;
+  line-height: 1.5;
+}
+.recurring-card .recurring-cell > strong {
+  font-size: 13px;
+  line-height: 1.7;
+  overflow-wrap: anywhere;
+}
+.recurring-card .recurring-status {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 0;
+}
+.recurring-card .recurring-status .active-status,
+.recurring-card .recurring-status .paused-status {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 34px;
+  padding: 7px 13px;
+  border: 1px solid var(--border);
+  border-radius: 999px;
+  font-size: 12px;
+  white-space: nowrap;
+}
+.recurring-card .recurring-actions {
+  display: flex;
+  align-items: center;
+  justify-content: flex-start;
+  flex-wrap: wrap;
+  gap: 12px;
+  min-width: 0;
+}
+@media (max-width: 1100px) {
+  .recurring-card { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+  .recurring-card .recurring-actions { grid-column: span 2; }
+}
+@media (max-width: 760px) {
+  .recurring-card {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 14px !important;
+    padding: 16px !important;
+  }
+  .recurring-card .recurring-actions { grid-column: 1 / -1; }
+}
