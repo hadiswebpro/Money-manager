@@ -22,3 +22,9 @@
 .root:not(.expanded) .navIcon{width:100%;text-align:center}
 @media(max-width:760px){.root{display:none}}
 @media(max-height:560px){.footer{min-height:56px;padding-top:8px}.nav{gap:5px}.navItem{min-height:40px}}
+
+:global(html[dir="rtl"]) .root{left:auto;right:0;border-right:0;border-left:1px solid rgba(255,255,255,.14);box-shadow:-8px 0 30px rgba(80,13,34,.16)}
+:global(html[dir="rtl"]) .navItem{direction:rtl;justify-content:flex-start!important;text-align:right!important}
+:global(html[dir="rtl"]) .active{box-shadow:inset -3px 0 0 #f1a4b2,0 7px 18px rgba(35,0,12,.18)}
+:global(html[dir="rtl"]) .footer{direction:rtl}
+:global(html[dir="rtl"]) .root:not(.expanded) .navItem{justify-content:center!important;text-align:center!important}
