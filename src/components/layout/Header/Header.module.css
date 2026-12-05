@@ -12,3 +12,10 @@
 :global(:root[data-theme=dark]) .brandName{color:var(--text)}
 .brandDot{color:var(--red);font-size:21px}
 @media(max-width:760px){.root{height:62px;padding:0 15px}.root:after{left:15px;width:58px}.right{gap:8px}.right>span:nth-child(2){display:none}.brand{margin-left:3px;padding:5px 8px 5px 6px;gap:6px}.brandMark{width:29px;height:29px;border-radius:9px}.brandName{font-size:15px}}
+
+:global(html[dir="rtl"]) .root{direction:rtl;flex-direction:row-reverse}
+:global(html[dir="rtl"]) .root>div:first-child{direction:rtl;text-align:right}
+:global(html[dir="rtl"]) .right{direction:rtl;flex-direction:row-reverse}
+:global(html[dir="rtl"]) .brand{margin-left:0;margin-right:12px;padding:7px 8px 7px 12px}
+:global(html[dir="rtl"]) .root:after{left:auto;right:clamp(22px,3vw,46px)}
+@media(max-width:760px){:global(html[dir="rtl"]) .root:after{right:15px}:global(html[dir="rtl"]) .brand{margin-right:3px;padding:5px 6px 5px 8px}}
