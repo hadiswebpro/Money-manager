@@ -1,6 +1,7 @@
 import type { Category, Transaction, Wallet } from "../../../../types";
 import { TransactionRow } from "../TransactionRow/TransactionRow";
 import styles from "./TransactionTable.module.css";
+import { useLanguage } from "../../../../contexts/LanguageContext/useLanguage";
 
 interface TransactionTableProps {
   transactions: Transaction[];
@@ -11,10 +12,11 @@ interface TransactionTableProps {
 }
 
 export function TransactionTable({ transactions, categories, wallets, onEdit, onDelete }: TransactionTableProps) {
+  const { isPersian } = useLanguage();
   return (
     <div className={styles.wrapper}>
       <table className={styles.table}>
-        <thead><tr><th>Transaction</th><th>Category</th><th>Wallet</th><th>Date</th><th>Amount</th><th><span className={styles.srOnly}>Actions</span></th></tr></thead>
+        <thead><tr><th>{isPersian ? "عنوان" : "Transaction"}</th><th>{isPersian ? "دسته‌بندی" : "Category"}</th><th>{isPersian ? "کیف پول" : "Wallet"}</th><th>{isPersian ? "تاریخ" : "Date"}</th><th>{isPersian ? "مبلغ" : "Amount"}</th><th><span className={styles.srOnly}>{isPersian ? "عملیات" : "Actions"}</span></th></tr></thead>
         <tbody>
           {transactions.map((transaction) => {
             const category = categories.find((item) => item.id === transaction.categoryId);
@@ -23,9 +25,9 @@ export function TransactionTable({ transactions, categories, wallets, onEdit, on
               <TransactionRow
                 key={transaction.id}
                 transaction={transaction}
-                categoryName={category?.name ?? "Uncategorized"}
+                categoryName={category?.name ?? (isPersian ? "بدون دسته‌بندی" : "Uncategorized")}
                 categoryColor={category?.color}
-                walletName={wallet?.name ?? "Wallet removed"}
+                walletName={wallet?.name ?? (isPersian ? "کیف پول حذف‌شده" : "Wallet removed")}
                 onEdit={() => onEdit(transaction)}
                 onDelete={() => onDelete(transaction.id)}
               />
