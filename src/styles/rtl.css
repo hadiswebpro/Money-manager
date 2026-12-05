@@ -1,53 +1,54 @@
-/* Persian-only layout overrides. English layout remains governed by index.css. */
-html[dir="rtl"] .wallets-page > .page-heading,
-html[dir="rtl"] .categories-page > .page-heading {
-  direction: ltr;
-  flex-direction: row-reverse;
+/* Persian RTL layout overrides. Kept separate from the English layout. */
+
+/* All pages using the shared page-heading now follow the same RTL order:
+   heading copy on the right, actions on the left. Dashboard and Transactions
+   use CSS-module headers and are intentionally not affected. */
+html[dir="rtl"] .page-heading {
+  direction: rtl;
+  display: flex;
+  flex-direction: row;
   justify-content: space-between;
   align-items: center;
-  width: 100%;
+  text-align: right;
 }
 
-html[dir="rtl"] .wallets-page > .page-heading > div:first-child,
-html[dir="rtl"] .categories-page > .page-heading > div:first-child {
-  direction: rtl;
-  order: 2;
-  flex: 1 1 auto;
+html[dir="rtl"] .page-heading > div:first-child {
+  order: 0;
   min-width: 0;
   margin: 0;
   text-align: right;
 }
 
-html[dir="rtl"] .wallets-page > .page-heading > .heading-actions,
-html[dir="rtl"] .categories-page > .page-heading > .heading-actions {
+html[dir="rtl"] .page-heading .heading-actions {
+  order: 0;
   direction: rtl;
-  order: 1;
-  flex: 0 0 auto;
   display: flex;
   flex-direction: row;
   align-items: center;
   justify-content: flex-start;
+  flex: 0 0 auto;
+  margin: 0;
   gap: 10px;
-  margin: 0 auto 0 0;
 }
 
-html[dir="rtl"] .categories-page > .page-heading > .heading-actions .segmented {
+html[dir="rtl"] .page-heading .heading-actions .segmented {
   direction: rtl;
 }
 
-/* Card is a CSS-module section, not a global .card element. */
+/* Transfer history: keep its title and description right, count pill left. */
 html[dir="rtl"] .wallets-page > section .section-heading {
-  direction: ltr;
+  direction: rtl;
   display: flex;
-  flex-direction: row-reverse;
+  flex-direction: row;
   justify-content: space-between;
   align-items: center;
+  flex-wrap: nowrap;
   width: 100%;
+  text-align: right;
 }
 
 html[dir="rtl"] .wallets-page > section .section-heading > div:first-child {
-  direction: rtl;
-  order: 2;
+  order: 0;
   flex: 1 1 auto;
   min-width: 0;
   margin: 0;
@@ -55,16 +56,17 @@ html[dir="rtl"] .wallets-page > section .section-heading > div:first-child {
 }
 
 html[dir="rtl"] .wallets-page > section .section-heading > .count-pill {
-  order: 1;
+  order: 0;
   flex: 0 0 auto;
-  margin: 0 auto 0 0;
+  margin: 0;
 }
 
+/* Transfer rows retain a natural RTL reading order. */
 html[dir="rtl"] .wallets-page .transaction-row {
+  direction: rtl;
   display: flex;
   flex-direction: row;
   justify-content: flex-start;
-  direction: rtl;
   gap: 14px;
 }
 
@@ -73,22 +75,22 @@ html[dir="rtl"] .wallets-page .transaction-row .transaction-icon {
 }
 
 html[dir="rtl"] .wallets-page .transaction-row .transaction-info {
-  order: 1;
+  order: 0;
   flex: 1 1 auto;
   min-width: 0;
   text-align: right;
 }
 
 html[dir="rtl"] .wallets-page .transaction-row > strong {
-  order: 2;
+  order: 0;
   flex: 0 0 auto;
   white-space: nowrap;
 }
 
 html[dir="rtl"] .wallets-page .transaction-row .text-button {
-  order: 3;
+  order: 0;
   flex: 0 0 auto;
-  margin: 0 auto 0 0;
+  margin: 0;
 }
 
 html[dir="rtl"] .settings-backup-actions {
@@ -100,19 +102,122 @@ html[dir="rtl"] .settings-backup-actions > * {
   direction: rtl;
 }
 
-@media (max-width: 700px) {
-  html[dir="rtl"] .wallets-page > .page-heading,
-  html[dir="rtl"] .categories-page > .page-heading {
+/* Recurring schedules: six clearly separated fields, read right-to-left. */
+html[dir="rtl"] .recurring-card {
+  direction: rtl;
+  display: grid;
+  grid-template-columns:
+    minmax(105px, .9fr)
+    minmax(105px, .9fr)
+    minmax(130px, 1.1fr)
+    minmax(170px, 1.4fr)
+    minmax(120px, 1fr)
+    minmax(220px, 1.6fr);
+  align-items: center;
+  gap: 16px;
+  padding: 20px !important;
+  flex-wrap: initial;
+}
+
+html[dir="rtl"] .recurring-card .recurring-icon {
+  display: none;
+}
+
+html[dir="rtl"] .recurring-cell {
+  display: grid;
+  gap: 6px;
+  min-width: 0;
+  text-align: right;
+}
+
+html[dir="rtl"] .recurring-cell > span {
+  color: var(--muted);
+  font-size: 11px;
+  line-height: 1.5;
+}
+
+html[dir="rtl"] .recurring-cell > strong {
+  color: var(--text);
+  font-size: 13px;
+  line-height: 1.7;
+  overflow-wrap: anywhere;
+}
+
+html[dir="rtl"] .recurring-cell.recurring-schedule > strong {
+  font-weight: 500;
+}
+
+html[dir="rtl"] .recurring-cell.recurring-value > strong {
+  white-space: nowrap;
+  overflow-wrap: normal;
+  font-variant-numeric: tabular-nums;
+}
+
+html[dir="rtl"] .recurring-actions {
+  display: flex;
+  direction: rtl;
+  align-items: center;
+  justify-content: flex-start;
+  flex-wrap: wrap;
+  gap: 10px;
+  min-width: 0;
+}
+
+html[dir="rtl"] .recurring-actions .active-status,
+html[dir="rtl"] .recurring-actions .paused-status {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 32px;
+  padding: 6px 11px;
+  border: 1px solid var(--border);
+  border-radius: 999px;
+  font-size: 11px;
+  white-space: nowrap;
+}
+
+html[dir="rtl"] .recurring-actions .active-status {
+  color: var(--green);
+  background: color-mix(in srgb, var(--green) 10%, var(--surface));
+}
+
+html[dir="rtl"] .recurring-actions .paused-status {
+  color: var(--muted);
+  background: var(--surface-raised);
+}
+
+@media (max-width: 1000px) {
+  html[dir="rtl"] .recurring-card {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 760px) {
+  html[dir="rtl"] .page-heading {
+    flex-direction: column;
     align-items: flex-start;
+    gap: 14px;
   }
 
-  html[dir="rtl"] .wallets-page > .page-heading > .heading-actions,
-  html[dir="rtl"] .categories-page > .page-heading > .heading-actions {
-    width: auto;
-    margin: 0 auto 0 0;
+  html[dir="rtl"] .page-heading .heading-actions {
+    width: 100%;
+    margin: 0;
+    justify-content: flex-start;
   }
 
   html[dir="rtl"] .wallets-page > section .section-heading {
     align-items: flex-start;
+    flex-wrap: wrap;
+  }
+
+  html[dir="rtl"] .recurring-card {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 14px;
+    padding: 16px !important;
+  }
+
+  html[dir="rtl"] .recurring-actions {
+    grid-column: 1 / -1;
+    justify-content: flex-start;
   }
 }
