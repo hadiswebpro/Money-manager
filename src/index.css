@@ -141,3 +141,17 @@ html[dir="rtl"] .page-heading .heading-actions{margin-left:0;margin-right:auto}
 html[dir="rtl"] .toolbar{direction:rtl}
 html[dir="rtl"] input,html[dir="rtl"] select,html[dir="rtl"] textarea{ text-align:start }
 html[dir="rtl"] .stat-card,html[dir="rtl"] .card,html[dir="rtl"] .empty-state,html[dir="rtl"] .section-heading,html[dir="rtl"] .form-actions{text-align:center}
+
+
+/* Persian page headers mirror the dashboard: copy on the right, actions on the left. */
+html[dir="rtl"] .page-heading,
+html[dir="rtl"] .heading{direction:rtl;text-align:right}
+html[dir="rtl"] .page-heading>div:first-child,
+html[dir="rtl"] .heading>div:first-child{margin-left:auto;margin-right:0;text-align:right}
+html[dir="rtl"] .page-heading .heading-actions{margin-left:0;margin-right:auto;justify-content:flex-start}
+html[dir="rtl"] .page-heading .heading-actions,
+html[dir="rtl"] .page-heading .heading-actions .segmented{direction:rtl}
+html[dir="rtl"] .notice-card{text-align:right}
+html[dir="rtl"] .section-heading{direction:rtl}
+html[dir="rtl"] .section-heading>div:first-child{text-align:right}
+html[dir="rtl"] .export-actions,html[dir="rtl"] .actions{direction:rtl;justify-content:flex-start}
