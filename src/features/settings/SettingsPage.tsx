@@ -1,7 +1,8 @@
-import { useContext } from "react";
+import { useContext, useState } from "react";
 import { useLanguage } from "../../contexts/LanguageContext/useLanguage";
 import type { ChangeEvent } from "react";
 import { Card } from "../../components/ui/Card/Card";
+import { ConfirmDialog } from "../../components/ui/ConfirmDialog/ConfirmDialog";
 import { Button } from "../../components/ui/Button/Button";
 import { ThemeContext } from "../../contexts/ThemeContext/ThemeContext";
 import type { AppDataState } from "../../contexts/DataContext/types";
@@ -12,6 +13,7 @@ export function SettingsPage() {
   const themeContext = useContext(ThemeContext);
   const { state, dispatch } = useAppData();
   const { language, setLanguage, isPersian } = useLanguage();
+  const [dialog, setDialog] = useState<{title:string;description:string;confirmLabel:string;onConfirm:()=>void}|null>(null);
 
   if (!themeContext) {
     throw new Error("SettingsPage must be used inside ThemeProvider");
@@ -59,13 +61,9 @@ export function SettingsPage() {
           throw new Error("Invalid backup");
         }
 
-        if (!window.confirm("Restore this backup? Current local data will be replaced.")) {
-          return;
-        }
-
-        dispatch({ type: "app/restore", payload: candidate as AppDataState });
+         setDialog({title:isPersian?"بازیابی نسخهٔ پشتیبان":"Restore backup",description:isPersian?"با بازیابی این فایل، اطلاعات فعلی جایگزین می‌شوند. ادامه می‌دهید؟":"Restore this backup? Current local data will be replaced.",confirmLabel:isPersian?"بازیابی":"Restore",onConfirm:()=>{dispatch({type:"app/restore",payload:candidate as AppDataState});setDialog(null);}});
       } catch {
-        window.alert("This backup file is invalid.");
+        setDialog({title:isPersian?"فایل نامعتبر":"Invalid backup",description:isPersian?"این فایل نسخهٔ پشتیبان معتبر نیست.":"This backup file is invalid.",confirmLabel:isPersian?"متوجه شدم":"Got it",onConfirm:()=>setDialog(null)});
       } finally {
         event.target.value = "";
       }
@@ -114,7 +112,7 @@ export function SettingsPage() {
         <p className={styles.muted}>
           Your data is stored in this browser. Download a backup before clearing site data.
         </p>
-        <div className={styles.actions}>
+        <div className={`${styles.actions} settings-backup-actions`}>
           <Button onClick={backup}>Download backup</Button>
           <label className={styles.fileLabel}>
             Restore backup
@@ -127,6 +125,7 @@ export function SettingsPage() {
           </label>
         </div>
       </Card>
+      <ConfirmDialog open={!!dialog} title={dialog?.title??""} description={dialog?.description??""} confirmLabel={dialog?.confirmLabel??(isPersian?"تأیید":"Confirm")} onCancel={()=>setDialog(null)} onConfirm={()=>dialog?.onConfirm()}/>
     </div>
   );
 }

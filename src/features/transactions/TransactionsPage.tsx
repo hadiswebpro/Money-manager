@@ -1,6 +1,7 @@
 import { useMemo, useState } from "react";
 import type { Transaction } from "../../types";
 import { Button } from "../../components/ui/Button/Button";
+import { ConfirmDialog } from "../../components/ui/ConfirmDialog/ConfirmDialog";
 import { Card } from "../../components/ui/Card/Card";
 import { TransactionModal } from "./modals/TransactionModal";
 import { TransactionEditModal } from "./modals/TransactionEditModal";
@@ -23,6 +24,7 @@ export function TransactionsPage() {
   const [filter, setFilter] = useState("all");
   const [fromDate, setFromDate] = useState("");
   const [toDate, setToDate] = useState("");
+  const [deleteId, setDeleteId] = useState<string | null>(null);
 
   const rows = useMemo(() => transactions
     .filter((item) => (filter === "all" || item.type === filter)
@@ -31,9 +33,7 @@ export function TransactionsPage() {
       && (!toDate || item.date <= toDate))
     .sort((a, b) => b.date.localeCompare(a.date)), [transactions, filter, query, fromDate, toDate]);
 
-  function handleDelete(id: string) {
-    if (window.confirm(isPersian ? "این تراکنش حذف شود؟ این کار قابل بازگشت نیست." : "Delete this transaction? This action cannot be undone.")) deleteTransaction(id);
-  }
+  function handleDelete(id: string) { setDeleteId(id); }
 
   return (
     <main className={styles.page}>
@@ -82,6 +82,7 @@ export function TransactionsPage() {
         onClose={() => setEditing(null)}
         onSave={updateTransaction}
       />
+      <ConfirmDialog open={!!deleteId} title={isPersian ? "حذف تراکنش" : "Delete transaction"} description={isPersian ? "از حذف این تراکنش مطمئن هستید؟ این کار قابل بازگشت نیست." : "Are you sure you want to delete this transaction? This action cannot be undone."} confirmLabel={isPersian ? "حذف" : "Delete"} onCancel={() => setDeleteId(null)} onConfirm={() => { if (deleteId) deleteTransaction(deleteId); setDeleteId(null); }} />
     </main>
   );
 }
