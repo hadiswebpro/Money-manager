@@ -38,3 +38,8 @@
 .barComparison>div{min-width:0}
 .barComparison h3{margin:.55rem 0 0;color:var(--muted);font-size:.78rem;font-weight:650}
 @media(max-width:700px){.chartCard{padding:1.1rem}.comparisonCard{grid-column:auto}.barComparison{grid-template-columns:1fr;gap:1rem}}
+
+/* Persian wallet summary keeps the bank label at the right and its amount at the left. */
+:global(html[dir="rtl"]) .walletLine{flex-direction:row-reverse}
+:global(html[dir="rtl"]) .walletLine>span:nth-child(2){text-align:right}
+:global(html[dir="rtl"]) .walletLine>b{text-align:left}
