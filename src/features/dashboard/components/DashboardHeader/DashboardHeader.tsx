@@ -1,7 +1,8 @@
 import styles from "./DashboardHeader.module.css";
 import { useLanguage } from "../../../../contexts/LanguageContext/useLanguage";
 
-export function DashboardHeader() {\n  const { isPersian } = useLanguage();
+export function DashboardHeader() {
+  const { isPersian } = useLanguage();
   const today = new Intl.DateTimeFormat(isPersian ? "fa-IR-u-ca-persian" : "en-US", {
     weekday: "long",
     month: "long",
