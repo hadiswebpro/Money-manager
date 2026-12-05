@@ -6,3 +6,8 @@
 .collapsed>aside{width:76px}
 .expanded .main,.collapsed .main{margin-left:76px}
 @media(max-width:760px){.main{margin-left:0}.root>aside{display:none!important}.content{padding:20px 14px 92px}}
+
+:global(html[dir="rtl"]) .main{margin-left:0;margin-right:76px}
+:global(html[dir="rtl"]) .root>aside{left:auto;right:0;inset:0 0 0 auto}
+:global(html[dir="rtl"]) .expanded .main,:global(html[dir="rtl"]) .collapsed .main{margin-left:0;margin-right:76px}
+@media(max-width:760px){:global(html[dir="rtl"]) .main{margin:0}}
